@@ -1,0 +1,32 @@
+{% extends 'produtos/base.html' %} {% block content %}
+<h2>Lista de Produtos</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Preço</th>
+      <th>Quantidade</th>
+      <th>Fabricante</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for produto in produtos %}
+    <tr>
+      <td>{{ produto.nome }}</td>
+      <td>R$ {{ produto.preco }}</td>
+      <td>{{ produto.quantidade }}</td>
+      <td>{{ produto.fabricante }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">Nenhum produto cadastrado.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  </table>
+{% endblock %}
+{% block footer %}
+  <footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">Desenvolvido por <strong>Camila Sousa</strong> © {{ year }}</p>
+</footer>
+{% endblock %}
